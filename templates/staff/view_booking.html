@@ -1,0 +1,44 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+{% block content %}
+
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br>
+
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>Booking Details</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-success text-light">User Name </th>
+                <th class="p-3 mb-2 bg-success text-light">Product Name</th>
+                <th class="p-3 mb-2 bg-success text-light">Price</th>
+                <th class="p-3 mb-2 bg-success text-light">Quantity</th>
+                <th class="p-3 mb-2 bg-success text-light">Description </th>
+                <th class="p-3 mb-2 bg-success text-light">Category</th>
+                <th class="p-3 mb-2 bg-success text-light">Image</th>
+            </tr> 
+            
+            {% for i in boo %}
+            <tr>
+                    <td>{{i.user.user.first_name}}</td>
+                    <td>{{i.product.product_name}}</td>
+                    <td>{{i.product.rate}}</td>
+                    <td>{{i.quantity}}</td>
+
+                    <td>{{i.product.description}}</td>
+                    <td>{{i.product.category}}</td>
+                    <td><img style="max-width: 200px;max-height:140px;" src="/media/{{ i.product.product_image }}"></td> 
+
+
+            </tr>  
+            {% endfor %}
+
+    </table>
+</div>
+<br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br>
+{% endblock %}

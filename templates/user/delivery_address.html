@@ -1,0 +1,78 @@
+{% extends 'user/base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+{% if message %}
+<script>
+  alert("{{message}}")
+</script>
+{% endif %}
+
+    <!-- Quote Start -->
+    <div class="container-fluid quote my-5 py-5" data-parallax="scroll" data-image-src="{% static 'img/carousel-2.jpg' %}">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <form action="add_delivery_address" method="post" class="bg-white" enctype="multipart/form-data">
+                        {% csrf_token %}
+                    <div class="bg-white rounded p-4 p-sm-5 wow fadeIn" data-wow-delay="0.5s">
+                        <h1 class="display-5 text-center mb-5">Add Delivery Address</h1>
+                        <div class="row g-3">
+                          <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="text" name="name" class="form-control bg-light border-0"  placeholder="name">
+                                    <label for="name">Name</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="text"name="phone" class="form-control bg-light border-0"  placeholder="Phone" pattern="[0-9]{10}">
+                                    <label for="phone">Contact Number</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="text" name="housename" class="form-control bg-light border-0"  placeholder="housename">
+                                    <label for="housename">House no./Building Name</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="text" name="areaname" class="form-control bg-light border-0"  placeholder="areaname">
+                                    <label for="cname">Road Name/Area/Colony</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="text" name="pincode" class="form-control bg-light border-0" placeholder="pincode">
+                                    <label for="pincode">Pincode</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="text" name="city" class="form-control bg-light border-0"  placeholder="city">
+                                    <label for="city">City</label>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 text-center">
+                                <div class="col-12 text-center">
+                                    <input class="btn btn-primary py-3 px-4" type="submit" value="Save Address and Continue">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   {% endblock %}
+
+
+
+

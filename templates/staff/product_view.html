@@ -1,0 +1,76 @@
+{% extends 'staff/base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+{% if message %}
+<script>
+  alert("{{message}}")
+</script>
+{% endif %}
+<div class="container">
+    
+<div class="form-wrapper">
+    <form  action="" id="contact-form" method="POST">
+        {% csrf_token %}
+        {% comment %} <div class="row">
+            <h2>Search Category </h2>
+            <br>
+            <div class="col-lg-12">
+                <div class="form-box mb-100">
+                    <select type="text" name="category" class="form-control" placeholder="Category">
+                        <option value="">All</option>
+                        {% for i in pro %}
+                        <option value="{{i.category}}">{{i.category}}</option>
+                        {% endfor %}
+                    </select><br>
+                    <br>
+                    <div class="submit-info"><br>
+                        <button class="btn" type="submit">Search Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    
+</div>
+
+</div> {% endcomment %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+            <p class="fs-5 fw-bold text-primary">Products</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+
+                <div class="service-item rounded d-flex h-100">
+
+                    <div class="service-img rounded">
+
+                        {% comment %} <img class="img-fluid" src="{{dri.product_image.url }}" alt=""> {% endcomment %}
+                    </div>
+                    {% for dri in pdt_list %}
+
+                    <div class="service-text rounded p-5">
+                        <div class="btn-square rounded-circle mx-auto mb-3">
+
+                            <img class="img-fluid" src="{{dri.product_image.url }}" alt="Icon">
+                        </div>
+                        <h4>{{ dri.product_name }}</h4>
+
+                        <p class="mb-4">{{ dri.rate }}</p>
+                        <p class="mb-4">{{ dri.category }}</p>
+                        <p class="mb-4">{{ dri.description }}</p>
+                        {% comment %} <a href="Singleproducts?id={{dri.id}}" class=" btn btn-success">More</a> {% endcomment %}
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+            {% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{% block content %}
+   {% if message %}
+         <script> alert("{{ message }}")</script>
+     {% endif %}
+    <!-- slider section -->
+    <div class="breadcrumb-section breadcrumb-bg">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 offset-lg-2 text-center">
+            <div class="breadcrumb-text">
+  <!--						<p>Get 24/7 Support</p>-->
+              {% comment %} <h1>View Auction Amount </h1> {% endcomment %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+      <br><br><br><br><br><b><br><br><br><br><br>
+      
+      <div class="container">
+        <h1>Appointment View </h1>
+    <table class="table table-bordered table-striped table-hover" style="margin-top:50px">
+  
+                                  
+        <th class="info" style="background-color: lightblue;">Staff Name</th>
+        <th class="info" style="background-color: lightblue;">Email</th>
+       
+        <th class="info" style="background-color: lightblue;">User Name</th>
+        <th class="info" style="background-color: lightblue;">Email</th>
+       
+        <th class="info" style="background-color: lightblue;">Appointment Date </th>
+      
+        <th class="info" style="background-color: lightblue;">Status</th>
+        
+                                  
+
+                                   
+                            
+  
+        {% for dri in acc %}
+
+        <tr>
+            <td>{{ dri.staff.user.first_name}}</td>
+            <td>{{ dri.staff.user.email}}</td>
+            <td>{{ dri.name}}</td>
+            <td>{{ dri.email}}</td>
+
+            <td>{{ dri.date}}</td>
+            <td>{{ dri.status}}</td>
+          
+          
+            
+            
+           
+        </tr>
+        
+            {% endfor %}
+  
+  
+                              </table>
+
+                            </div>
+  
+        <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+  {% endblock %}
+  

@@ -1,0 +1,169 @@
+{% extends 'user/base.html' %}
+{% load static %}
+{% block content %}
+	
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+
+
+
+<section class="h-100 h-custom">
+    <div class="container h-100 py-5">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col">
+            <h3><b>Product Cart</b></h3>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col" class="h5"><b>Your Cart</b></th>
+                  <th scope="col">Product Name</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Remove</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in ct %}
+                <tr>
+                  <th scope="row">
+                    <div class="d-flex align-items-center">
+                        <img style="max-width: 200px;max-height:140px;" src="/media/{{ i.product.product_image }}">
+                    </div>
+                  </th>
+                
+                  <td class="align-middle">
+                    <p class="mb-0" style="font-weight: 500;">{{i.product.product_name}}</p>
+                  </td>
+                  <td class="align-middle">
+                    <div class="d-flex flex-row">
+                        <p class="mb-0" style="font-weight: 500;">{{i.quantity}}</p>							
+                    </div>
+                  </td>
+                  <td class="align-middle">
+                    <p class="mb-0" style="font-weight: 500;">₹
+                        {{i.total}}</p>
+                  </td>
+                  <td class="align-middle">
+                    <a href="delete?id={{i.id}}">
+                    <button type="button" class="btn btn-primary btn-block btn-lg">Remove</button>
+                </a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+  
+
+            <div class="card-body p-4">
+              <div class="row">
+                <div class="col-lg-4 col-xl-3">
+  
+                  <hr class="my-4">
+  
+                  <div class="d-flex justify-content-between mb-4" style="font-weight: 500;">
+                    <p class="mb-2">Total</p>
+                    <p class="mb-2">₹
+                        {{asz}}</p>
+                  </div>
+                  
+                  <a href="add_delivery_address"><button type="button" class="btn btn-primary btn-block btn-lg">
+                    <div class="d-flex justify-content-between">
+                         <span>Continue</span>
+                      <!--<span>₹
+                        {{asz}}</span>-->
+                    </div>
+                  </button></a>
+  
+                </div>
+              </div>
+  
+            </div>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% comment %} <section class="h-100 h-custom">
+    <div class="container h-100 py-5">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col">
+            <h3><b>Pets Cart</b></h3>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col" class="h5"><b>Your Cart</b></th>
+                  <th scope="col">Shop Name</th>
+                  <th scope="col">Pet Name</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Remove</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for x in pet %}
+                <tr>
+                  <th scope="row">
+                    <div class="d-flex align-items-center">
+                        <img style="max-width: 200px;max-height:140px;" src="/media/{{ x.pet.image }}">
+                    </div>
+                  </th>
+                  <td class="align-middle">
+                    <p class="mb-0" style="font-weight: 500;">{{x.pet.shop.user.first_name}}</p>
+                  </td>
+                  <td class="align-middle">
+                    <p class="mb-0" style="font-weight: 500;">{{x.pet.name}}</p>
+                  </td>
+                  <td class="align-middle">
+                    <p class="mb-0" style="font-weight: 500;">{{x.pet.price}}</p>
+                  </td>
+                  <td class="align-middle">
+                    <a href="PetRejectcartView?id={{x.id}}">
+                    <button type="button" class="btn btn-primary btn-block btn-lg">Remove</button>
+                </a>
+                  </td>
+                </tr>
+                
+              </tbody>
+            </table>
+          </div>
+  
+
+            <div class="card-body p-4">
+              <div class="row">
+                <div class="col-lg-4 col-xl-3">
+  
+                  <hr class="my-4">
+  
+                  <div class="d-flex justify-content-between mb-4" style="font-weight: 500;">
+                    <p class="mb-2">Total</p>
+                    <p class="mb-2">₹
+                        {{x.pet.price}}</p>
+                  </div>
+                  
+                  <a href="pet_checkout?id={{x.id}}"><button type="button" class="btn btn-primary btn-block btn-lg">
+                    <div class="d-flex justify-content-between">
+                         <span>Checkout</span>
+                      <span>₹
+                        {{x.pet.price}}</span>
+                    </div>
+                  </button></a>
+  
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+
+   {% endcomment %}
+
+{% endblock %}

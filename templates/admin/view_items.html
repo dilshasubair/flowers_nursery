@@ -1,0 +1,85 @@
+{% extends 'admin/base.html' %}
+
+{% load static %}
+
+{% block content %}
+    {% if message %}
+        <script>
+            alert("{{message}}")
+        </script>
+    {% endif %}
+   <!-- <div class="container">
+        <div class="form-wrapper">
+           
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-lg-4">
+                        <h4>Search</h4>
+                        <div class="col-lg-12">
+                            <div class="form-box">
+                                <select type="text" name="category" style="width: 100%" class="form-control"
+                                        placeholder="Category">
+                                    <option value=""></option>
+                                    {% for i in pro %}
+                                        <option value="{{i.category}}">{{i.category}}</option>
+                                    {% endfor %}
+                                </select>
+                                <div class="submit-info mt-2">
+                                    <button class="btn" type="submit">Search Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div> -->
+    <style>
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .product {
+            text-align: center;
+            width: 100%; /* Set a fixed width for consistent sizing */
+            padding: 10px; /* Add some padding for spacing */
+            border: 2px solid #ccc; /* Add a border for separation */
+            box-sizing: border-box; /* Include padding and border in total width */
+        }
+
+        .product img {
+            display: block; /* Correct typo, change inline-block to block */
+            margin: 0 auto; /* Center the image horizontally */
+            width: 100%; /* Set a fixed width */
+            height: 150px; /* Set a fixed height */
+            object-fit: cover; /* Maintain aspect ratio and cover container */
+        }
+
+        .description {
+            word-wrap: break-word;
+            max-width: 100%;
+            text-align: center;
+        }
+    </style>
+<div>
+    <div class="product-container">
+        {% for dri in pd %}
+            <div class="product">
+                <img src="{{dri.product_image.url}}" alt="Icon">
+                <h4>{{ dri.product_name }}</h4>
+                <p>{{ dri.rate }}Rs</p>
+                <p>{{ dri.category }}</p>
+                <p>{{ dri.description }}</p>
+                
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+

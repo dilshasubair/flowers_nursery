@@ -1,0 +1,39 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+{% block content %}
+
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br><br><br><br><br><br><br><br>
+
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>Tracking Details</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-success text-light">User Name </th>
+                <th class="p-3 mb-2 bg-success text-light">Product Name</th>
+                <th class="p-3 mb-2 bg-success text-light">Price</th>
+                <th class="p-3 mb-2 bg-success text-light">Category </th>
+                <th class="p-3 mb-2 bg-success text-light">Track</th>
+            </tr> 
+            
+            {% for i in tt %}
+            <tr>
+                    <td>{{i.cart.user.first_name}}</td>
+                    <td>{{i.cart.product.product_name}}</td>
+                    <td>{{i.cart.product.rate}}</td>
+                    <td>{{i.cart.product.category}}</td>
+                    <td>{{i.track}}</td>
+
+
+            </tr>  
+            {% endfor %}
+
+    </table>
+</div>
+<br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br>
+{% endblock %}

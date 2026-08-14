@@ -1,0 +1,81 @@
+{% extends 'staff/base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+{% if message %}
+<script>
+  alert("{{message}}")
+</script>
+{% endif %}
+
+    <!-- Quote Start -->
+    <div class="container-fluid quote my-5 py-5" data-parallax="scroll" data-image-src="{% static 'img/carousel-2.jpg' %}">
+    {% comment %} <div class="container-fluid quote my-5 py-5" data-parallax="scroll" data-image-src="{% static 'img/carousel-2.jpg' %}"> {% endcomment %}
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <form action="#" method="post" class="bg-white" enctype="multipart/form-data">
+                        {% csrf_token %}
+                    <div class="bg-white rounded p-4 p-sm-5 wow fadeIn" data-wow-delay="0.5s">
+                        <h1 class="display-5 text-center mb-5">ADD PRODUCTS...</h1>
+                        <div class="row g-3">
+                          <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="text"name="name" class="form-control bg-light border-0" id="gname" placeholder=" Product Name">
+                                    <label for="gname">ProductName</label>
+                                </div>
+                            </div>
+                            <label for="pet-select">Choose category:</label>
+
+                            <select name="category" id="cat-select">
+                                <option value="">--Please choose an option--</option>
+                                <option value="Flowering Plant">Flowering Plant</option>
+                                <option value="Seed">Seed</option>
+                                <option value="Fertilizer">Fertilizer</option>
+                                <option value="Pot">Pot</option>
+                            </select>
+                            <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="text" name="rate" class="form-control bg-light border-0" id="rate" placeholder=" Price">
+                                    <label for="rate">Price</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="number" min="1" name="quantity" class="form-control bg-light border-0" id="quantity" placeholder=" Quantity">
+                                    <label for="quantity">Quantity</label>
+                                </div>
+                            </div>
+                           
+                            <div class="col-sm-12">
+                                <div class="form-floating">
+                                    <input type="text" name="description" class="form-control bg-light border-0" id="cname" placeholder=" Description">
+                                    <label for="cname">Description</label>
+                                </div>
+                            </div>
+                            {% comment %} <div class="col-sm-6">
+                                <div class="form-floating">
+                                    <input type="password" name="password" class="form-control bg-light border-0" id="password" placeholder=" Password">
+                                    <label for="cage">Password</label>
+                                </div>
+                            </div> {% endcomment %}
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="file" class="form-control bg-light border-0" name="iimage" placeholder="Enter Image" id="image" style="height: 100px">
+                                    <label for="image">image</label>
+                                </div>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button class="btn btn-primary py-3 px-4" type="submit">Submit Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   {% endblock %}

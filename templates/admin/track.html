@@ -1,0 +1,48 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{% block content %}
+
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+
+<br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>Tracking Details</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-danger text-light">User Name </th>
+                <th class="p-3 mb-2 bg-danger text-light">Product Name</th>
+                <th class="p-3 mb-2 bg-danger text-light">Price</th>
+                <th class="p-3 mb-2 bg-danger text-light">Description </th>
+                <th class="p-3 mb-2 bg-danger text-light">Image</th>
+                <th class="p-3 mb-2 bg-danger text-light">Quantity</th>
+                <th class="p-3 mb-2 bg-danger text-light">Total Amount</th>
+                <th class="p-3 mb-2 bg-danger text-light">Payment Status</th>
+                <th class="p-3 mb-2 bg-danger text-light">Track Status</th>
+                
+            </tr> 
+            
+            {% for i in ca %}
+            <tr>
+                    <td>{{i.user.user.first_name}}</td>
+                    <td>{{i.product.product_name}}</td>
+                    <td>{{i.product.rate}}</td>
+                    <td>{{i.product.description}}</td>
+                    <td><img style="max-width: 200px;max-height:140px;" src="/media/{{ i.product.product_image }}"></td> 
+                    <td>{{i.quantity}}</td>
+                    <td>{{i.total}}</td>
+                    <td>{{i.status}}</td>
+                    <td>{{i.track}}</td>
+                    
+
+            </tr>  
+            {% endfor %}
+
+    </table>
+</div>
+<br><br><br><br><br><br><br>
+
+{% endblock %}

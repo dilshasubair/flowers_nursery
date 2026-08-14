@@ -1,0 +1,135 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{% block content %}
+
+{% if message %}
+<script>
+     alert("{{message}}")
+</script>
+{% endif %}
+
+<html>
+<head>
+    <title>Your Report Page</title>
+    <script>
+    function printPage() {
+        window.print(); // Trigger the browser's print functionality
+    }
+    </script>
+</head>
+<body>
+    
+
+<section class="vh 40 ">
+  <div class="container py-2 ">    
+    <div class="card-body text-black">
+      <h3>REPORTS</h3>
+      <br>
+           <form action="" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <table class="table-bordered table-hover" width="50%" >
+                 
+    <div class="row">
+      <div class="col-md-5 align-center">
+      <input type="date" name="txtfrom"  class="form-control form-control-lg" required/>
+      <label class="form-label" for="form2Example27">From</label>
+    </div> 
+    <div class="col-md-5 align-center">
+      <input type="date" name="txtto"  class="form-control form-control-lg" required/>
+      <label class="form-label" for="form2Example27">To</label>
+    </div> 
+  </div>
+
+  <div class="row">
+      <div class="col-md-3 align-center">
+        <button class="btn btn-dark btn-lg btn-block" type="submit" >Generate</button>
+  </div>
+ </table>                                     
+ </div>      
+   </div>
+    </section>
+    <center><h3 >ORDERS</h3> </center><br>
+    <table class="table-bordered table-hover" width="70%" style="margin: 0 auto;">
+      <tr>
+          <th class="p-3 mb-2 bg-primary ">Customer </th>
+          <th class="p-3 mb-2 bg-primary ">Ordered On </th>
+          <th class="p-3 mb-2 bg-primary ">Payment Mode</th>
+          <th class="p-3 mb-2 bg-primary ">Products</th>
+          <th class="p-3 mb-2 bg-primary ">Amount paid</th>
+      </tr>
+      {% for booking in book %}
+      <tr>
+          <td>
+              Name: {{ booking.user.user.first_name }}<br>
+              Email: {{ booking.user.user.email }}<br>
+              Phone: {{ booking.user.mobile }}<br>
+              Address: {{ booking.user.address }}<br>
+          </td>
+          <td>{{ booking.start_date }}</td>
+          <td >Online</td>
+          <td>
+            {% for product in booking.cart_items.all %}
+            {{ product.product.pname }} ({{ product.quantity }}kg)<br>
+        {% endfor %}
+            
+        </td>
+          <td>Rs. {{ booking.total }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <table class="table-bordered table-hover" width="50%" style="margin: 0 auto;">
+      <br>
+      <tr><th class="p-3 mb-2 bg-primary ">Total Purchase Amount</th><td class="p-3 mb-2 bg-primary ">Rs. {{ grand_total }}</td></tr>
+      <tr> <th class="p-3 mb-2 bg-primary ">No. of Customers Purchased</th><td class="p-3 mb-2 bg-primary ">{{ booking_data.count }}</td></tr>
+      <tr><th class="p-3 mb-2 bg-primary ">Most Sold product</th>
+         <td class="p-3 mb-2 bg-primary ">
+          {% if most_sold_product %}
+              Product: {{ most_sold_product.product__pname }}<br>
+              Quantity Sold: {{ most_sold_product.total_quantity }}
+          {% else %}
+              No sales data available
+          {% endif %}
+        </td>
+      </tr>
+    </table>
+    <div class="row justify-content-end">
+      <div class="col-md-3 ">
+          <button class="btn btn-dark" onclick="printPage()">Print Report</button>
+        </div>
+      </div>
+    
+    </body>
+    </html>
+    <br><br>
+    </form>
+    
+    
+    
+    {% endblock  %}
+
+
+
+
+
+
+
+
+
+
+    class view_report(TemplateView):
+    template_name = 'admin/reports.html'
+    def post(self, request, *args, **kwargs):
+        start_date_str = request.POST['txtfrom']
+        end_date_str = request.POST['txtto']
+        
+        start_date = datetime.strptime(start_date_str, '%Y-%m-%d').date() if start_date_str else None
+        end_date = datetime.strptime(end_date_str, '%Y-%m-%d').date() if end_date_str else None
+
+        book = Booking.objects.all()
+        booking_data = Booking.objects.filter(start_date__range=[start_date, end_date], status ='Delivered')
+        grand_total=0
+        most_sold_product = cart.objects.filter(
+             booking__start_date__range=[start_date, end_date],user__user__usertype__type='customer',
+         ).values('product__pname').annotate(total_quantity=Sum('quantity')).order_by('-total_quantity').first()
+        for data in booking_data:
+                grand_total = grand_total + int(data.total)

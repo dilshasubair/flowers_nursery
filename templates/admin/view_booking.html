@@ -1,0 +1,117 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{% block content %}
+
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br>
+<section class="ftco-section bg-light">
+    <div class="container">
+    <div class="row block-9">
+      <div class="col-md-8">
+                  <h2 class="mb-3 bread">Select Date</h2>
+        <form action="" method="post" enctype="multipart/form-data" class="p-4 p-md-5 contact-form">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Start Date</label>
+                <input type="date" name="strt_date" class="form-control" placeholder="Select Date">
+              </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>End Date</label>
+                  <input type="date" name="end_date" class="form-control" placeholder="Select Date">
+                </div>
+              </div>
+            <div class="col-md-12">
+              <div class="form-group" aling="center">
+                <input type="submit" name="add" value="Search Now" class="btn btn-primary py-3 px-5">
+              </div>
+            </div>
+          </div>
+        </form>
+        
+      </div>
+    
+</section>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>Booking Details</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-success text-light">User Name </th>
+                <th class="p-3 mb-2 bg-success text-light">Product Name</th>
+                <th class="p-3 mb-2 bg-success text-light">Price</th>
+                <th class="p-3 mb-2 bg-success text-light">Quantity</th>
+
+                <th class="p-3 mb-2 bg-success text-light">Description </th>
+                <th class="p-3 mb-2 bg-success text-light">Category</th>
+                <th class="p-3 mb-2 bg-success text-light">Image</th>
+            </tr> 
+            
+            {% for i in boo %}
+            <tr>
+                    <td>{{i.user.user.first_name}}</td>
+                    <td>{{i.product.product_name}}</td>
+                    <td>{{i.product.rate}}</td>
+                    <td>{{i.quantity}}</td>
+
+                    <td>{{i.product.description}}</td>
+                    <td>{{i.product.category}}</td>
+                    <td><img style="max-width: 200px;max-height:140px;" src="/media/{{ i.product.product_image }}"></td> 
+
+
+            </tr>  
+            {% endfor %}
+            <button id="download-btn">Download XLS</button>
+
+    </table>
+</div>
+<script>
+    document.getElementById("download-btn").addEventListener("click", function() {
+        const table = document.getElementById("data-table");
+        const rows = table.getElementsByTagName("tr");
+        let csvContent = "data:text/csv;charset=utf-8,";
+
+        // Extract the table headings (first row)
+        const headingRow = rows[0];
+        const headingCells = headingRow.getElementsByTagName("th");
+        let headingData = [];
+
+        for (const headingCell of headingCells) {
+            headingData.push(headingCell.textContent);
+        }
+
+        const headingRowString = headingData.join(",");
+        csvContent += headingRowString + "\r\n";
+
+        // Extract and add the data from the remaining rows
+        for (let i = 1; i < rows.length; i++) {
+            const cells = rows[i].getElementsByTagName("td");
+            let rowData = [];
+
+            for (const cell of cells) {
+                rowData.push(cell.textContent);
+            }
+
+            const rowString = rowData.join(",");
+            csvContent += rowString + "\r\n";
+        }
+
+        // Create a hidden anchor element to trigger the download
+        const downloadLink = document.createElement("a");
+        downloadLink.href = encodeURI(csvContent);
+        downloadLink.target = "_blank";
+        downloadLink.download = "booking_details.csv";
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+    });
+</script>
+<br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br>
+{% endblock %}

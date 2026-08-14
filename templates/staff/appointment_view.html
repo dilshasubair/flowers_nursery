@@ -1,0 +1,125 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+{% block content %}
+   {% if message %}
+         <script> alert("{{ message }}")</script>
+     {% endif %}
+    <!-- slider section -->
+    <div class="breadcrumb-section breadcrumb-bg">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 offset-lg-2 text-center">
+            <div class="breadcrumb-text">
+  <!--						<p>Get 24/7 Support</p>-->
+              {% comment %} <h1>View Auction Amount </h1> {% endcomment %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+          <div class="container">
+  <!--            <div class="row">-->
+  <!--                <div class="col-12">-->
+  <!--                    <nav aria-label="breadcrumb">-->
+  <!--                        <ol class="breadcrumb">-->
+  <!--                            <li class="breadcrumb-item"><a href="#"><i class="fa fa-home"></i> Home</a></li>-->
+  <!--                            <li class="breadcrumb-item active" aria-current="page">Payment</li>-->
+  <!--                        </ol>-->
+  <!--                    </nav>-->
+  <!--                </div>-->
+  <!--            </div>-->
+          </div>
+      </div>
+      <section class="home-slider owl-carousel">
+        <div class="slider-item" style="background-image:url({% static 'images/bg_1.jpg' %});">
+          <div class="overlay"></div>
+          <div class="container">
+            <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
+            <div class="col-md-8 text-center ftco-animate">
+              <h1> APPOINTMENT VIEWS<h1>
+             
+            </div>
+          </div>
+          </div>
+        </div>
+  
+        <div class="slider-item" style="background-image:url({% static 'images/bg_2.jpg' %});">
+          <div class="overlay"></div>
+          <div class="container">
+            <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
+            <div class="col-md-8 text-center ftco-animate">
+              {% comment %} <h1 class="mb-4">Perfect Learned<span> For Your Child</span></h1>
+              <p><a href="#" class="btn btn-secondary px-4 py-3 mt-3">Read More</a></p> {% endcomment %}
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+  <br><br><br><br>
+   <table class="table table-bordered table-striped table-hover" style="background-color: #002633;margin-top:50px">
+  
+                                  
+                                   <th class="success" style="color: success;">Name</th>
+                                        <th class="success" style="color: success;">Phone number </th>
+  
+                                   <th class="success" style="color: success;">Email</th>
+                                   <th class="success" style="color: success;">Subject</th>
+                                   <th class="success" style="color: success;">Address</th>
+                                   <th class="success" style="color: success;">Date</th>
+
+  
+                                   <th class="success" style="color: success;">Time</th>
+                                  
+                                   <th class="success" style="color: success;">Approve</th>
+                                   <th class="success" style="color: success;">Reject</th>
+                                   
+                            
+ 
+       {% for i in doc  %} 
+  
+                                  <tr style="background-color:white;width: 700px;">
+                                      
+  
+                                      <td>{{ i.name }}</td>
+                                                                              <td>{{ i.mobile}}</td>
+  
+                                      <td>{{ i.email }}</td>
+
+                                      <td>{{ i.subject }}</td>
+  
+                                        <td>{{ i.address }}</td>
+                                        <td>{{ i.date }}</td>
+                                        <td>{{ i.time }}</td>
+
+                                        <td><a href="approve?id={{ i.id}}" class=" btn btn-success">Approve</a></td>
+                                        <td><a href="reject?id={{ i.id}}" class=" btn btn-danger">Reject</a></td>
+                                        
+                                  </tr>
+  
+  
+               {% endfor %} 
+  
+  
+  
+                              </table>
+  
+        <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+       <br>
+  {% endblock %}
+  

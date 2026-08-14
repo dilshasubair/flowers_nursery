@@ -1,0 +1,62 @@
+{% extends 'user/base.html' %}
+{% load static %}
+{% block content %}
+
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+
+<br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>Tracking Details</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-danger text-light">Product Name</th>
+                <th class="p-3 mb-2 bg-danger text-light">Price</th>
+                <th class="p-3 mb-2 bg-danger text-light">Description </th>
+                <th class="p-3 mb-2 bg-danger text-light">Image</th>
+                <th class="p-3 mb-2 bg-danger text-light">Quantity</th>
+                <th class="p-3 mb-2 bg-danger text-light">Total Amount</th>
+               <!-- <th class="p-3 mb-2 bg-danger text-light">Payment Status</th> -->
+                <th class="p-3 mb-2 bg-danger text-light">Track Status</th>
+                <th class="p-3 mb-2 bg-danger text-light">Feedbacks</th>
+
+                <th class="p-3 mb-2 bg-danger text-light">Ratings</th>
+
+                
+            </tr> 
+            
+            {% for i in ct %}
+            <tr>
+                    <td>{{i.product.product_name}}</td>
+                    <td>{{i.product.rate}}</td>
+                    <td>{{i.product.description}}</td>
+                    <td><img style="max-width: 200px;max-height:140px;" src="/media/{{ i.product.product_image }}"></td> 
+                    <td>{{i.quantity}}</td>
+                    <td>{{i.total}}</td>
+                   <!-- <td>{{i.payment}}</td> -->
+                    <td>{{i.track}}</td>
+                    {% if i.track == 'Order Delivered' %}
+                    
+                    <td><a href="feedback?id={{i.id}}" class=" btn btn-success">Feedback</a></td> 
+
+                    {% else %}
+                    
+                      {% endif %}
+                      {% if i.track == 'Order Delivered' %}
+                    
+                      <td><a href="add_rating?id={{i.id}}" class=" btn btn-success">Ratings</a></td> 
+  
+                      {% else %}
+                      
+                        {% endif %}
+            </tr>  
+            {% endfor %}
+
+    </table>
+</div>
+<br><br><br><br><br><br><br>
+
+{% endblock %}

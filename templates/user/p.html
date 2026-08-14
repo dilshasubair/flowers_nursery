@@ -1,0 +1,100 @@
+{% extends 'user/base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+{% if message %}
+<script>
+  alert("{{message}}")
+</script>
+{% endif %}
+<div class="container">
+    
+<div class="form-wrapper">
+    <form  action="" id="contact-form" method="POST">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-lg-4">
+            <h4>Search</h4>
+            <br>
+            <div class="col-lg-12">
+                <div class="form-box mb-100">
+                    <select type="text" name="category" style="width: 300px" class="form-control" placeholder="Category">
+                        <option value=""></option>
+                        {% for i in pro %}
+                        <option value="{{i.category}}">{{i.category}}</option>
+                        {% endfor %}
+                    </select>
+                    
+                    <div class="submit-info"><br>
+                        <button class="btn" type="submit">Search Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+</div>
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    .product-container {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+      .product {
+        text-align: center;
+        width: 100%; /* Set a fixed width for consistent sizing */
+        padding: 10px; /* Add some padding for spacing */
+        border: 3px solid #ccc; /* Add a border for separation */
+        box-sizing: border-box; /* Include padding and border in total width */
+      }
+      .product img {
+        display: block; /* Correct typo, change inline-block to block */
+        margin: 0 auto; /* Center the image horizontally */
+        max-width: 80%;
+        max-height: 150px; /* Adjust the max-height to maintain proportions */
+      }
+      .description {
+        word-wrap: break-word;
+        max-width: 100%;
+        text-align: center;
+      }
+
+</style>
+</head>
+<body>
+
+
+  
+  <!-- Add more product items here -->
+
+<div class="product-container">
+
+    
+                    {% for dri in pro %}
+
+                    <div class="product">
+                   
+                            <img src="{{dri.product_image.url }}" alt="Icon">
+                      
+                        <h4>{{ dri.product_name }}</h4>
+
+                        <p >{{ dri.rate }}Rs</p>
+                        <p >{{ dri.category }}</p>
+                        <p >{{ dri.description }}</p>
+                 
+                        {% comment %} <a href="Singleproducts?id={{dri.id}}" class=" btn btn-success">More</a> {% endcomment %}
+
+                        <a class="btn btn-sm" href="products_detail_view?id={{dri.id}}"><i class="fa fa-plus text-primary me-2"></i>Read More</a>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                </body>
+                </html>
+            {% endblock %}

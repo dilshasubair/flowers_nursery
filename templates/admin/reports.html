@@ -1,0 +1,84 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block content %}
+    {% if message %}
+        <script>
+            alert("{{ message }}");
+        </script>
+    {% endif %}
+    
+    <html>
+    <head>
+        <title>Your Report Page</title>
+        <script>
+            function printPage() {
+                window.print(); // Trigger the browser's print functionality
+            }
+        </script>
+    </head>
+    <body>
+        <section class="vh 40 ">
+            <div class="container py-2 ">    
+                <div class="card-body text-black">
+                    <h3>REPORTS</h3>
+                    <br>
+                    <form action="" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <table class="table-bordered table-hover" width="50%" >
+                            <div class="row">
+                                <div class="col-md-5 align-center">
+                                    <input type="date" name="txtfrom" class="form-control form-control-lg" required/>
+                                    <label class="form-label" for="form2Example27">From</label>
+                                </div> 
+                                <div class="col-md-5 align-center">
+                                    <input type="date" name="txtto" class="form-control form-control-lg" required/>
+                                    <label class="form-label" for="form2Example27">To</label>
+                                </div> 
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3 align-center">
+                                    <button class="btn btn-dark btn-lg btn-block" type="submit">Generate</button>
+                                </div>
+                            </div>
+                        </table>                                     
+                    </form>
+                </div>      
+            </div>
+        </section>
+
+        <table class="table-bordered table-hover" width="100%" style="margin: 0 auto;">
+            <tr>
+                <th class="p-3 mb-2 bg-primary">Customer</th>
+                <th class="p-3 mb-2 bg-primary">Ordered On</th>
+                <th class="p-3 mb-2 bg-primary">Product Name</th>
+                <th class="p-3 mb-2 bg-primary">Total Amount</th>
+            </tr>
+            {% for booking in booking_data %}
+                <tr>
+                    <td>
+                        Name: {{ booking.user.user.first_name }}<br>
+                        Email: {{ booking.user.user.email }}<br>
+                        Phone: {{ booking.user.mobile }}<br>
+                        Address: {{ booking.user.address }}
+                    </td>
+                    <td>{{ booking.date }}</td>
+                    <td>
+                        {% for cart_item in booking.cart_items.all %}
+                            {{ cart_item.product.product_name }} ({{ cart_item.quantity }})<br>
+                        {% endfor %}
+                    </td>
+                    <td>Rs. {{ booking.total }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <div class="row justify-content-end">
+            <div class="col-md-3">
+                <button class="btn btn-dark" onclick="printPage()">Print Report</button>
+            </div>
+        </div>
+    </body>
+    </html>
+{% endblock %}

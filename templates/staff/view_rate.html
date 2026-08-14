@@ -1,0 +1,36 @@
+{% extends 'staff/base.html' %}
+{% load static %}
+{% block content %}
+
+
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+
+<br><br><br><br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>Rating Details</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-success text-light">User Name </th>
+                <th class="p-3 mb-2 bg-success text-light">Product Name </th>
+                <th class="p-3 mb-2 bg-success text-light">ratings</th>
+            </tr> 
+            
+            {% for i in feedb %}
+            <tr>
+                    <td>{{i.user.user.first_name}}</td>
+                    <td>{{i.cart.product.product_name}}</td>
+
+                    <td>{{i.rating}}</td>
+
+            </tr>  
+            {% endfor %}
+
+    </table>
+</div>
+<br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+{% endblock %}
